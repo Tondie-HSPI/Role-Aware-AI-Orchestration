@@ -1,4 +1,4 @@
-# Role-Aware AI Orchestration
+# RECKON: Role-Aware AI Orchestration
 
 ## Overview
 
@@ -30,11 +30,31 @@ This framework prioritizes:
 - Predictability over improvisation  
 - Role clarity over universal access  
 - Structured outputs over conversational drift  
-- Human-in-the-loop control over automation  
+- Earned autonomy over blanket automation  
 
-The objective is controlled cognitive support - not answer substitution.
+The objective is controlled cognitive support, not answer substitution.
+
+**Let machines work at machine speed. Keep people in charge of judgment.** Agents act on their own only for clear cases that fall inside a written Decision Contract. Anything outside the contract's boundary goes to the person with authority. Autonomy widens only as the agent proves itself against real cases.
 
 Operationally, the pattern supports teams that need structured intake, role-specific routing, escalation boundaries, and auditable outputs instead of an open-ended chat surface.
+
+---
+
+## Decision Contracts as the Input
+
+Every decision the system touches starts as a **Decision Contract**, agreed with the people who own the decision before any code depends on it. Each contract answers five questions, and each maps to part of this architecture:
+
+| Contract part | Question | Where it lives in the architecture |
+| --- | --- | --- |
+| Evidence | What must be known before deciding, and from which source? | Request Intake and Context Grounding |
+| Rule | How does the evidence lead to the decision? | Role-specific processing |
+| Boundary | Where does the rule stop, and when must a person step in? | Constraint layer and escalation (Keep It Safe) |
+| Authority | Who can make, approve or override the decision? | Role Router and review boundaries |
+| Action | What happens next, and how is it recorded? | Structured output and Next Best Action |
+
+When evidence is missing, stale or conflicting, the system keeps that uncertainty visible and hands the case to a person instead of guessing.
+
+A free, browser-only [Decision Contract Builder](https://pathwayillumination.com/tools/decision-contract-builder/) shows the format.
 
 ---
 
@@ -59,11 +79,11 @@ flowchart TD
     D3 --> E
 
     E --> F[Structured Output]
-````
+```
 
 Each node reads from and writes to a shared state object.
 
-The system transitions state — not conversation.
+The system transitions state, not conversation.
 
 ---
 
@@ -113,22 +133,22 @@ State persistence enables:
 
 This architecture aligns with the RECKON model:
 
-* **R — Request Intake**
+* **R: Request Intake**
   Structured multi-turn input handling.
 
-* **E — Extract & Structure**
+* **E: Extract & Structure**
   Validated JSON outputs and state updates.
 
-* **C — Context Grounding**
+* **C: Context Grounding**
   Domain-aware scaffolding and retrieval integration (RAG-ready).
 
-* **K — Keep It Safe**
+* **K: Keep It Safe**
   Ambiguity detection, refusal logic, and critique layers.
 
-* **O — Orchestrate Tools & Agents**
+* **O: Orchestrate Tools & Agents**
   Role routing and modular execution nodes.
 
-* **N — Next Best Action**
+* **N: Next Best Action**
   Structured scaffolds and guided follow-up outputs.
 
 ---
@@ -147,6 +167,21 @@ The implementation illustrates how role-aware orchestration preserves cognitive 
 
 ---
 
+## Operations Example: Clearing a New Hire to Work Independently
+
+The same pattern applies to everyday business decisions. A team decides when a new hire can work without supervision:
+
+* **Request Intake:** a team lead asks whether a new hire is ready.
+* **Extract & Structure:** training records, shadowing sessions and quality reviews become structured evidence.
+* **Context Grounding:** the role's requirements define what "ready" means.
+* **Keep It Safe:** sensitive roles, a recent failed review, or a new hire asking for more time go to the manager.
+* **Orchestrate Tools & Agents:** the agent checks each source and applies the rule only when every piece of evidence is present and current.
+* **Next Best Action:** update access, notify the new hire and team, and record the decision.
+
+Clear cases move at machine speed. Judgment calls stay with the manager.
+
+---
+
 ## Design Principles
 
 * AI is embedded infrastructure, not interface.
@@ -154,6 +189,8 @@ The implementation illustrates how role-aware orchestration preserves cognitive 
 * Constraints are explicit and hierarchical.
 * Structured outputs replace conversational drift.
 * Human oversight remains authoritative.
+* Autonomy is earned: agents take on more only as they prove themselves on real cases.
+* Decision Contracts come before code.
 
 ---
 
@@ -180,6 +217,12 @@ Detailed architectural components are documented in the `/docs` directory:
 - [Design Principles](docs/05-design-principles.md)  
 
 These documents formalize the governance, orchestration, and state-driven design model underlying the framework.
+
+---
+
+## Tested in Practice
+
+The same principles were tested in [Before the Quote](https://github.com/Tondie-HSPI/-before-the-quote-capstone), a graduate capstone that compared AI-guided follow-up questions with a fixed checklist over eight rounds of testing on synthetic businesses. The main lesson: AI cannot follow a rule nobody wrote down.
 
 ---
 
